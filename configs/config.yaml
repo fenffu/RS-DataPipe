@@ -1,0 +1,36 @@
+# RS-DataPipe 统一管线配置
+# 所有路径均相对于项目根目录解析（也可填写绝对路径，但不建议硬编码）
+
+paths:
+  input_dir: "data/mock_raw"
+  aoi_path: "data/mock_raw/aoi.geojson"
+  processed_dir: "data/processed"
+  tiles_dir: "data/tiles"
+  outputs_dir: "outputs"
+  qc_report_path: "outputs/qc_report.json"
+  default_manifest_path: "outputs/train_manifest.csv"
+  log_dir: "logs"
+  log_file: "logs/pipeline.log"
+  failed_csv: "logs/failed_files.csv"
+
+validation:
+  expected_bands: 4
+  allowed_extensions:
+    - ".tif"
+    - ".tiff"
+
+processing:
+  target_crs: "EPSG:32650"
+  nodata: 0
+  resampling: "bilinear"
+
+tiling:
+  tile_size: 512
+  stride: 512
+  min_valid_ratio: 0.85
+
+database:
+  sqlite_path: "data/rs_datapipe.db"
+
+logging:
+  level: "INFO"
